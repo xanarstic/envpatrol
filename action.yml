@@ -1,0 +1,45 @@
+name: "envpatrol"
+description: "Check that Python environment variable usage stays in sync with .env.example."
+branding:
+  icon: "shield"
+  color: "green"
+
+inputs:
+  path:
+    description: "Repository root to scan"
+    required: false
+    default: "."
+  env-file:
+    description: "Path to .env.example / .env.template"
+    required: false
+    default: ""
+  strict:
+    description: "Fail on unused keys in the env file as well"
+    required: false
+    default: "false"
+  ignore:
+    description: "Comma-separated env var names to ignore"
+    required: false
+    default: ""
+
+runs:
+  using: "composite"
+  steps:
+    - uses: actions/setup-python@v5
+      with:
+        python-version: "3.12"
+    - name: Run envpatrol
+      shell: bash
+      run: |
+        python -m pip install --quiet "${{ github.action_path }}"
+        ARGS=("check" "${{ inputs.path }}")
+        if [ -n "${{ inputs.env-file }}" ]; then
+          ARGS+=("--env-file" "${{ inputs.env-file }}")
+        fi
+        if [ "${{ inputs.strict }}" = "true" ]; then
+          ARGS+=("--strict")
+        fi
+        if [ -n "${{ inputs.ignore }}" ]; then
+          ARGS+=("--ignore" "${{ inputs.ignore }}")
+        fi
+        envpatrol "${ARGS[@]}"

@@ -1,0 +1,6 @@
+- id: envpatrol
+  name: envpatrol
+  description: Check Python code env vars against .env.example
+  entry: envpatrol check
+  language: python
+  pass_filenames: false

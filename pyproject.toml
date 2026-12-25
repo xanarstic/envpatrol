@@ -1,0 +1,52 @@
+[build-system]
+requires = ["hatchling>=1.25"]
+build-backend = "hatchling.build"
+
+[project]
+name = "envpatrol"
+version = "0.1.0"
+description = "Catch .env.example drift by AST-scanning your Python code for environment variables."
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [{ name = "Xan", email = "xanarstic@users.noreply.github.com" }]
+keywords = ["dotenv", "env", "cli", "linter", "fastapi", "pydantic", "ci", "github-action"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Environment :: Console",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Software Development :: Quality Assurance",
+]
+dependencies = []
+
+[project.optional-dependencies]
+dev = ["pytest>=8", "ruff>=0.6"]
+
+[project.scripts]
+envpatrol = "envpatrol.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/xanarstic/envpatrol"
+Repository = "https://github.com/xanarstic/envpatrol"
+Issues = "https://github.com/xanarstic/envpatrol/issues"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/envpatrol"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
+
+[tool.ruff]
+target-version = "py310"
+line-length = 100
+src = ["src", "tests"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]
