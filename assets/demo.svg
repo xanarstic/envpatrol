@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 350" width="820" height="350" role="img" aria-label="envpatrol terminal demo">
+  <rect width="820" height="350" rx="12" fill="#0d1117" stroke="#30363d" stroke-width="1.5"/>
+  <!-- Titlebar -->
+  <rect width="820" height="36" rx="12" fill="#161b22"/>
+  <rect y="24" width="820" height="12" fill="#161b22"/>
+  <circle cx="22" cy="18" r="6" fill="#ff5f56"/>
+  <circle cx="42" cy="18" r="6" fill="#ffbd2e"/>
+  <circle cx="62" cy="18" r="6" fill="#27c93f"/>
+  <text x="410" y="23" text-anchor="middle" fill="#8b949e"
+        font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13">
+    bash — envpatrol check
+  </text>
+
+  <!-- Terminal Body -->
+  <g font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="14">
+    <text x="24" y="68" fill="#34d399">$ <tspan fill="#f0f6fc">envpatrol check</tspan></text>
+    <text x="24" y="96" fill="#f85149" font-weight="700">Missing in .env.example (2):</text>
+    <text x="24" y="120" fill="#f0f6fc">  - <tspan fill="#ffa657" font-weight="700">STRIPE_SECRET_KEY</tspan> <tspan fill="#f85149">(required)</tspan> <tspan fill="#8b949e">&lt;- src/billing.py:14</tspan></text>
+    <text x="24" y="144" fill="#f0f6fc">  - <tspan fill="#ffa657" font-weight="700">REDIS_URL</tspan> <tspan fill="#79c0ff">(optional)</tspan> <tspan fill="#8b949e">&lt;- src/cache.py:8</tspan></text>
+    <text x="24" y="172" fill="#d29922" font-weight="700">Unused in code (warning) (1):</text>
+    <text x="24" y="196" fill="#f0f6fc">  - <tspan fill="#d29922">LEGACY_API_KEY</tspan> <tspan fill="#8b949e">(.env.example:5)</tspan></text>
+
+    <text x="24" y="236" fill="#34d399">$ <tspan fill="#f0f6fc">envpatrol check --fix</tspan></text>
+    <text x="24" y="260" fill="#58a6ff">Added 2 missing key(s) to .env.example: REDIS_URL, STRIPE_SECRET_KEY</text>
+
+    <text x="24" y="300" fill="#34d399">$ <tspan fill="#f0f6fc">envpatrol check</tspan></text>
+    <text x="24" y="324" fill="#3fb950" font-weight="700">OK: 6 code env var(s) in sync with .env.example.</text>
+  </g>
+</svg>
